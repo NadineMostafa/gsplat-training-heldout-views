@@ -1,0 +1,9 @@
+numpy>=1.24
+Pillow>=10
+plyfile>=1.0
+pycolmap>=4.2,<5
+PyYAML>=6
+gsplat==1.5.3
+ninja
+scipy>=1.8
+lpips==0.1.4

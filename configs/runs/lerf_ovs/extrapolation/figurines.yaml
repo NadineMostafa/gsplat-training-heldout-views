@@ -1,0 +1,25 @@
+project_root: ../../../..
+dataset: lerf_ovs
+scene: figurines
+split: extrapolation
+dataset_root: /kaggle/input/datasets/claire100/lerf-ovs/lerf_ovs
+workspace: /kaggle/working/outputs/experiments/training-only
+
+extrapolation:
+  start: frame_00140.jpg
+  end: frame_00176.jpg
+  reviewed_by: Project user (approved existing contiguous block)
+
+colmap:
+  initialization: training_only
+  matcher: sequential
+  overlap: 10
+  threads: 2
+
+training:
+  iterations: 30000
+  checkpoint_every: 1000
+  resume: true
+
+acceptance:
+  compare_renderers: true

@@ -1,0 +1,409 @@
+{
+  "input_dataset": "claire100/lerf-ovs",
+  "results_handoff": "lerf-ovs-training-only-handoff-2026-12-06",
+  "input_image_fingerprints": {
+    "figurines": {
+      "registered_image_count": 299,
+      "sha256": "d1e42d0d8d32bba24582b27616238853766596ce9327ee71669f26f43852ece9"
+    },
+    "ramen": {
+      "registered_image_count": 131,
+      "sha256": "7333867e633b62036feeb7921a0157c4b37e40c57802755e8a05f112abdf05d9"
+    },
+    "teatime": {
+      "registered_image_count": 177,
+      "sha256": "1dabbae41d79cd52e95a0cd38a2250ac44d32f070f503e288d0daba7d5ebf33e"
+    },
+    "waldo_kitchen": {
+      "registered_image_count": 187,
+      "sha256": "d4034c773fb6d2f150b3968849a1faca63293c6f441eafeb3598a3ce92b5f443"
+    }
+  },
+  "runs": [
+    {
+      "scene": "figurines",
+      "split": "extrapolation",
+      "source_revisions": {
+        "colmap_rebuild": {
+          "commit": "bb8f39594c1dcf4e8c267067da4adc32637d02dd",
+          "dirty": true
+        },
+        "training_segments": [
+          {
+            "source": {
+              "commit": "cbba874ef8ae6f881d99f13f2af17b82daa3b1f4",
+              "dirty": true
+            },
+            "gpu": "Tesla T4",
+            "start_step_exclusive": 0,
+            "end_step_inclusive": 30000
+          }
+        ],
+        "export": {
+          "commit": "cbba874ef8ae6f881d99f13f2af17b82daa3b1f4",
+          "dirty": true
+        },
+        "render": {
+          "commit": "cbba874ef8ae6f881d99f13f2af17b82daa3b1f4",
+          "dirty": true
+        }
+      },
+      "recorded_environment": {
+        "training": {
+          "torch": "2.11.0+cu130",
+          "cuda": "13.0",
+          "gsplat": "1.5.3",
+          "gpu": "Tesla T4"
+        },
+        "render_gpu": "Tesla T4",
+        "pycolmap": "4.2.1",
+        "lpips_backbone": "alex"
+      },
+      "source_colmap_sha256": {
+        "cameras.bin": "f15177de04831c7052822d0694ede2de78151052de5199df9afaacf141ae7154",
+        "images.bin": "ecbf431d68982126fcae865cf2d951f4cdf14c70348f760939543b5cb8c7ee9e",
+        "points3D.bin": "338ab2a8d30e1ba14a33c78c8f30484adc2b3c6ecd75d77c75eaa1808bebd229"
+      },
+      "handoff_split_json_sha256": "495bc101de3fe5f11d03e241416f36b5002da85f1cc5387ef26b14f0447c4fa1",
+      "handoff_acceptance_json_sha256": "024a634346d286a45dbfd5e4f71d2bbe3da84266ab9aab58c21ec6a77c0415b7"
+    },
+    {
+      "scene": "figurines",
+      "split": "interpolation",
+      "source_revisions": {
+        "colmap_rebuild": {
+          "commit": "bb8f39594c1dcf4e8c267067da4adc32637d02dd",
+          "dirty": true
+        },
+        "training_segments": [
+          {
+            "source": {
+              "commit": "bb8f39594c1dcf4e8c267067da4adc32637d02dd",
+              "dirty": true
+            },
+            "gpu": "Tesla T4",
+            "start_step_exclusive": 0,
+            "end_step_inclusive": 22000
+          },
+          {
+            "source": {
+              "commit": "bb8f39594c1dcf4e8c267067da4adc32637d02dd",
+              "dirty": true
+            },
+            "gpu": "Tesla T4",
+            "start_step_exclusive": 22000,
+            "end_step_inclusive": 30000
+          }
+        ],
+        "export": {
+          "commit": "cbba874ef8ae6f881d99f13f2af17b82daa3b1f4",
+          "dirty": true
+        },
+        "render": {
+          "commit": "cbba874ef8ae6f881d99f13f2af17b82daa3b1f4",
+          "dirty": true
+        }
+      },
+      "recorded_environment": {
+        "training": {
+          "torch": "2.11.0+cu130",
+          "cuda": "13.0",
+          "gsplat": "1.5.3",
+          "gpu": "Tesla T4"
+        },
+        "render_gpu": "Tesla T4",
+        "pycolmap": "4.2.1",
+        "lpips_backbone": "alex"
+      },
+      "source_colmap_sha256": {
+        "cameras.bin": "f15177de04831c7052822d0694ede2de78151052de5199df9afaacf141ae7154",
+        "images.bin": "ecbf431d68982126fcae865cf2d951f4cdf14c70348f760939543b5cb8c7ee9e",
+        "points3D.bin": "338ab2a8d30e1ba14a33c78c8f30484adc2b3c6ecd75d77c75eaa1808bebd229"
+      },
+      "handoff_split_json_sha256": "fd63f2d2b7b4825645d77229e02512f4afa67a4d572c418b792c0c9a2362fb62",
+      "handoff_acceptance_json_sha256": "c33bad225fb5b10ff31973accff22f754359bc9f572c417cec311a06a802f815"
+    },
+    {
+      "scene": "ramen",
+      "split": "extrapolation",
+      "source_revisions": {
+        "colmap_rebuild": {
+          "commit": "bb8f39594c1dcf4e8c267067da4adc32637d02dd",
+          "dirty": true
+        },
+        "training_segments": [
+          {
+            "source": {
+              "commit": "cbba874ef8ae6f881d99f13f2af17b82daa3b1f4",
+              "dirty": true
+            },
+            "gpu": "Tesla T4",
+            "start_step_exclusive": 0,
+            "end_step_inclusive": 30000
+          }
+        ],
+        "export": {
+          "commit": "cbba874ef8ae6f881d99f13f2af17b82daa3b1f4",
+          "dirty": true
+        },
+        "render": {
+          "commit": "cbba874ef8ae6f881d99f13f2af17b82daa3b1f4",
+          "dirty": true
+        }
+      },
+      "recorded_environment": {
+        "training": {
+          "torch": "2.11.0+cu130",
+          "cuda": "13.0",
+          "gsplat": "1.5.3",
+          "gpu": "Tesla T4"
+        },
+        "render_gpu": "Tesla T4",
+        "pycolmap": "4.2.1",
+        "lpips_backbone": "alex"
+      },
+      "source_colmap_sha256": {
+        "cameras.bin": "72b479230bcca2ca5952de882ef09f84f048d23e4297ab4585e24c3427c3347c",
+        "images.bin": "a2710cb4285f7930ee382a6f739fc352b9a579c98f1dd912c05c42ac2a6d21af",
+        "points3D.bin": "4707a21530d22e8bbf7fae182a1a12832305ce9c6df8a535fcc061b4679f7c82"
+      },
+      "handoff_split_json_sha256": "345434caa552a4bee61aefff0b7673b16cddcccd4283ba7249b347371e83bfa0",
+      "handoff_acceptance_json_sha256": "f46d37c4b173faac3aa160f380cbd2bba8178baff968f3500684abbb1bf20a85"
+    },
+    {
+      "scene": "ramen",
+      "split": "interpolation",
+      "source_revisions": {
+        "colmap_rebuild": {
+          "commit": "bb8f39594c1dcf4e8c267067da4adc32637d02dd",
+          "dirty": true
+        },
+        "training_segments": [
+          {
+            "source": {
+              "commit": "bb8f39594c1dcf4e8c267067da4adc32637d02dd",
+              "dirty": true
+            },
+            "gpu": "Tesla T4",
+            "start_step_exclusive": 0,
+            "end_step_inclusive": 30000
+          }
+        ],
+        "export": {
+          "commit": "bb8f39594c1dcf4e8c267067da4adc32637d02dd",
+          "dirty": true
+        },
+        "render": {
+          "commit": "bb8f39594c1dcf4e8c267067da4adc32637d02dd",
+          "dirty": true
+        }
+      },
+      "recorded_environment": {
+        "training": {
+          "torch": "2.11.0+cu130",
+          "cuda": "13.0",
+          "gsplat": "1.5.3",
+          "gpu": "Tesla T4"
+        },
+        "render_gpu": "Tesla T4",
+        "pycolmap": "4.2.1",
+        "lpips_backbone": "alex"
+      },
+      "source_colmap_sha256": {
+        "cameras.bin": "72b479230bcca2ca5952de882ef09f84f048d23e4297ab4585e24c3427c3347c",
+        "images.bin": "a2710cb4285f7930ee382a6f739fc352b9a579c98f1dd912c05c42ac2a6d21af",
+        "points3D.bin": "4707a21530d22e8bbf7fae182a1a12832305ce9c6df8a535fcc061b4679f7c82"
+      },
+      "handoff_split_json_sha256": "652708b5cd707763047a2db3ed04008f778c47dcfe0fdbbc61aad9847191a5c0",
+      "handoff_acceptance_json_sha256": "9ea4ee83966977ff8396b672babebc11c65c9a6ca9923d43e43327fab033272e"
+    },
+    {
+      "scene": "teatime",
+      "split": "extrapolation",
+      "source_revisions": {
+        "colmap_rebuild": {
+          "commit": "bb8f39594c1dcf4e8c267067da4adc32637d02dd",
+          "dirty": true
+        },
+        "training_segments": [
+          {
+            "source": {
+              "commit": "cbba874ef8ae6f881d99f13f2af17b82daa3b1f4",
+              "dirty": true
+            },
+            "gpu": "Tesla T4",
+            "start_step_exclusive": 0,
+            "end_step_inclusive": 30000
+          }
+        ],
+        "export": {
+          "commit": "cbba874ef8ae6f881d99f13f2af17b82daa3b1f4",
+          "dirty": true
+        },
+        "render": {
+          "commit": "cbba874ef8ae6f881d99f13f2af17b82daa3b1f4",
+          "dirty": true
+        }
+      },
+      "recorded_environment": {
+        "training": {
+          "torch": "2.11.0+cu130",
+          "cuda": "13.0",
+          "gsplat": "1.5.3",
+          "gpu": "Tesla T4"
+        },
+        "render_gpu": "Tesla T4",
+        "pycolmap": "4.2.1",
+        "lpips_backbone": "alex"
+      },
+      "source_colmap_sha256": {
+        "cameras.bin": "4cc6cf691103e8cd52d50d4f252ec830168e0a5f951563a6f528c915150b671f",
+        "images.bin": "001969ee5028b53f97bd95a4cd519bfb9326f99cbfa1d94b127d10112833e70c",
+        "points3D.bin": "306ef06e9b1639f29de2cabdfab5da93d5675a33625cbe7aeff2cbc68e3eb20e"
+      },
+      "handoff_split_json_sha256": "3801762caf8763988afd0d5fdaea06b39f6e946daa6c3b5940ff9ff76dc9dfaf",
+      "handoff_acceptance_json_sha256": "010c68d4042ed296e15fbd00fac397e9be8597b8584549666c3e6f4c2054c421"
+    },
+    {
+      "scene": "teatime",
+      "split": "interpolation",
+      "source_revisions": {
+        "colmap_rebuild": {
+          "commit": "bb8f39594c1dcf4e8c267067da4adc32637d02dd",
+          "dirty": true
+        },
+        "training_segments": [
+          {
+            "source": {
+              "commit": "bb8f39594c1dcf4e8c267067da4adc32637d02dd",
+              "dirty": true
+            },
+            "gpu": "Tesla T4",
+            "start_step_exclusive": 0,
+            "end_step_inclusive": 30000
+          }
+        ],
+        "export": {
+          "commit": "cbba874ef8ae6f881d99f13f2af17b82daa3b1f4",
+          "dirty": true
+        },
+        "render": {
+          "commit": "cbba874ef8ae6f881d99f13f2af17b82daa3b1f4",
+          "dirty": true
+        }
+      },
+      "recorded_environment": {
+        "training": {
+          "torch": "2.11.0+cu130",
+          "cuda": "13.0",
+          "gsplat": "1.5.3",
+          "gpu": "Tesla T4"
+        },
+        "render_gpu": "Tesla T4",
+        "pycolmap": "4.2.1",
+        "lpips_backbone": "alex"
+      },
+      "source_colmap_sha256": {
+        "cameras.bin": "4cc6cf691103e8cd52d50d4f252ec830168e0a5f951563a6f528c915150b671f",
+        "images.bin": "001969ee5028b53f97bd95a4cd519bfb9326f99cbfa1d94b127d10112833e70c",
+        "points3D.bin": "306ef06e9b1639f29de2cabdfab5da93d5675a33625cbe7aeff2cbc68e3eb20e"
+      },
+      "handoff_split_json_sha256": "34d26a15c6a8b57ad20b681d5f8f663580137926396849ff52e7765255878b19",
+      "handoff_acceptance_json_sha256": "a1401653eb037ff8e3c0edd1c6e08a1c0d20951396ab27ff88fe58f495ed0b81"
+    },
+    {
+      "scene": "waldo_kitchen",
+      "split": "extrapolation",
+      "source_revisions": {
+        "colmap_rebuild": {
+          "commit": "bb8f39594c1dcf4e8c267067da4adc32637d02dd",
+          "dirty": true
+        },
+        "training_segments": [
+          {
+            "source": {
+              "commit": "cbba874ef8ae6f881d99f13f2af17b82daa3b1f4",
+              "dirty": true
+            },
+            "gpu": "Tesla T4",
+            "start_step_exclusive": 0,
+            "end_step_inclusive": 30000
+          }
+        ],
+        "export": {
+          "commit": "cbba874ef8ae6f881d99f13f2af17b82daa3b1f4",
+          "dirty": true
+        },
+        "render": {
+          "commit": "cbba874ef8ae6f881d99f13f2af17b82daa3b1f4",
+          "dirty": true
+        }
+      },
+      "recorded_environment": {
+        "training": {
+          "torch": "2.11.0+cu130",
+          "cuda": "13.0",
+          "gsplat": "1.5.3",
+          "gpu": "Tesla T4"
+        },
+        "render_gpu": "Tesla T4",
+        "pycolmap": "4.2.1",
+        "lpips_backbone": "alex"
+      },
+      "source_colmap_sha256": {
+        "cameras.bin": "19696bf503152fe5f7d9778577a81414024c1659e05a5aad55bd4999ae167e11",
+        "images.bin": "568a1e5aed5a3c2c950da9791a2147c544a76cf391df499f05dff6cd55134f46",
+        "points3D.bin": "0eaab4a2c9fb7ebaac579be6c9326b1917f56f16f17bc32ecca541228ffbf520"
+      },
+      "handoff_split_json_sha256": "abddb1bcbd26ab8334c5d3f3de0109ba78868842b1d1bcfd9f743578c1600673",
+      "handoff_acceptance_json_sha256": "c97bd64d738b0c3f460a35024116e46780a9bf18ad4c693500def777f3835b60"
+    },
+    {
+      "scene": "waldo_kitchen",
+      "split": "interpolation",
+      "source_revisions": {
+        "colmap_rebuild": {
+          "commit": "bb8f39594c1dcf4e8c267067da4adc32637d02dd",
+          "dirty": true
+        },
+        "training_segments": [
+          {
+            "source": {
+              "commit": "bb8f39594c1dcf4e8c267067da4adc32637d02dd",
+              "dirty": true
+            },
+            "gpu": "Tesla T4",
+            "start_step_exclusive": 0,
+            "end_step_inclusive": 30000
+          }
+        ],
+        "export": {
+          "commit": "cbba874ef8ae6f881d99f13f2af17b82daa3b1f4",
+          "dirty": true
+        },
+        "render": {
+          "commit": "cbba874ef8ae6f881d99f13f2af17b82daa3b1f4",
+          "dirty": true
+        }
+      },
+      "recorded_environment": {
+        "training": {
+          "torch": "2.11.0+cu130",
+          "cuda": "13.0",
+          "gsplat": "1.5.3",
+          "gpu": "Tesla T4"
+        },
+        "render_gpu": "Tesla T4",
+        "pycolmap": "4.2.1",
+        "lpips_backbone": "alex"
+      },
+      "source_colmap_sha256": {
+        "cameras.bin": "19696bf503152fe5f7d9778577a81414024c1659e05a5aad55bd4999ae167e11",
+        "images.bin": "568a1e5aed5a3c2c950da9791a2147c544a76cf391df499f05dff6cd55134f46",
+        "points3D.bin": "0eaab4a2c9fb7ebaac579be6c9326b1917f56f16f17bc32ecca541228ffbf520"
+      },
+      "handoff_split_json_sha256": "ddddaa0a0e429872f87779013ba7b3ec84e881a05e8730c4234c6c3cef8b06f0",
+      "handoff_acceptance_json_sha256": "a98e929fa9264f8ac1b8c787536e1ee472187074dac2fdd3db40c5838c5102d4"
+    }
+  ]
+}
