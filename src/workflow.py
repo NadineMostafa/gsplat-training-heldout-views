@@ -24,14 +24,21 @@ def preflight(config: RunConfig) -> None:
 
 
 def prepare(config: RunConfig, *, create_manifest: bool = False) -> None:
-    from src.datasets.prepare import prepare_lerf_ovs
+    from src.datasets.prepare import prepare_lerf_ovs, prepare_replica
 
-    if config.dataset != "lerf_ovs":
+    if config.dataset == "lerf_ovs":
+        prepare_lerf_ovs(
+            config.scene, config.manifest, config.split, config.output / "preparation",
+            create_manifest=create_manifest, review=config.extrapolation,
+        )
+    elif config.dataset == "replica":
+        prepare_replica(
+            config.scene, config.manifest, config.split, config.output / "preparation",
+            create_manifest=create_manifest, review=config.extrapolation,
+            colmap_initialization=config.colmap.initialization,
+        )
+    else:
         raise ValueError(f"No dataset adapter for {config.dataset}")
-    prepare_lerf_ovs(
-        config.scene, config.manifest, config.split, config.output / "preparation",
-        create_manifest=create_manifest, review=config.extrapolation,
-    )
     if not create_manifest and config.colmap.initialization == "training_only":
         rebuild_colmap(config)
 
@@ -47,12 +54,16 @@ def propose_split(config: RunConfig) -> None:
     from src.datasets.extrapolation import propose_blocks
     from src.datasets.lerf_ovs import read_annotations
 
-    if (config.dataset, config.split) != ("lerf_ovs", "extrapolation"):
-        raise ValueError("propose-split requires a LERF-OVS extrapolation config")
+    if config.dataset not in {"lerf_ovs", "replica"} or config.split != "extrapolation":
+        raise ValueError("propose-split requires a LERF-OVS or Replica extrapolation config")
     source = config.scene / "sparse" / "0"
     model = pycolmap.Reconstruction(str(source))
     frames = registered_frames(model)
-    labels = read_annotations(config.dataset_root / "label" / config.scene_name, frames)
+    label_dir = config.dataset_root / "label" / config.scene_name
+    if config.dataset == "lerf_ovs" or (label_dir.is_dir() and any(label_dir.glob("frame_*.json"))):
+        labels = read_annotations(label_dir, frames)
+    else:
+        labels = {}
     report = {"scene": config.scene_name, **propose_blocks(frames, labels, model)}
     path = config.output / "preparation" / "extrapolation_candidates.json"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -89,11 +100,15 @@ def train(config: RunConfig) -> None:
     initial_colmap = None
     if config.colmap.initialization == "training_only":
         initial_colmap = rebuild_colmap(config)["rebuilt_colmap_sha256"]
-    elif config.split == "extrapolation":
-        from src.datasets.colmap import read_frames
-        from src.datasets.splits import read_reviewed_split
+    else:
+        from src.datasets.prepare import check_not_placeholder_sparse
 
-        read_reviewed_split(config.manifest, read_frames(config.scene / "sparse" / "0"), config.extrapolation)
+        check_not_placeholder_sparse(config.scene, config.colmap.initialization)
+        if config.split == "extrapolation":
+            from src.datasets.colmap import read_frames
+            from src.datasets.splits import read_reviewed_split
+
+            read_reviewed_split(config.manifest, read_frames(config.scene / "sparse" / "0"), config.extrapolation)
     train_scene(
         config.training_scene, config.manifest, output, config.iterations, config.checkpoint_every,
         resume, training_only_colmap=initial_colmap,

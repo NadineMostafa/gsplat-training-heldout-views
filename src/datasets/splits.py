@@ -47,7 +47,7 @@ def capture_order(filenames: Iterable[str]) -> list[str]:
     for name in filenames:
         match = re.fullmatch(r"frame_(\d+)\.[^.]+", name)
         if match is None:
-            raise ValueError(f"Expected a numeric LERF-OVS frame ID: {name}")
+            raise ValueError(f"Expected a numeric frame ID (frame_<digits>.<ext>): {name}")
         frame_id = int(match[1])
         if frame_id in by_id:
             raise ValueError(f"Duplicate capture frame ID: {name}")

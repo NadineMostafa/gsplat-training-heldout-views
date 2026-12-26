@@ -1,0 +1,20 @@
+project_root: ../../../..
+dataset: replica
+scene: hotel_0
+split: interpolation
+dataset_root: /tmp/replica_staged
+workspace: /kaggle/working/outputs/experiments/replica-training-only
+
+colmap:
+  initialization: training_only
+  matcher: sequential
+  overlap: 20
+  threads: 4
+
+training:
+  iterations: 30000
+  checkpoint_every: 1000
+  resume: true
+
+acceptance:
+  compare_renderers: false
