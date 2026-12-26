@@ -119,7 +119,9 @@ def derive_coverage(package: Path, manifest: Path, cache: Path, device: torch.de
             camera = Projection.from_frame(frame, device)
             mask = coverage_mask(depth, camera, [training[train_names[i]] for i in ranked])
             pixels = mask.cpu().numpy()
-            Image.fromarray(pixels).save(staged / "coverage" / f"{view}.png")
+            # Save as a 1-bit PNG (mode "1") so viewers show crisp black/white while
+            # np.asarray(Image.open(...)) still loads exact binary 0/1 values.
+            Image.fromarray(pixels.astype(bool)).save(staged / "coverage" / f"{view}.png")
             print(f"{view}: {pixels.sum():,} covered pixels", flush=True)
         (staged / "distance.json").write_text(
             json.dumps(distances, indent=2, allow_nan=False) + "\n", encoding="utf-8",

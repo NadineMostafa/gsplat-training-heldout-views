@@ -357,6 +357,18 @@ class ReplicaStagingAndPrepareTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "training_only"):
                 workflow.train(cfg_supplied)
 
+    def test_one_bit_coverage_png_saves_mode_1_and_binary_values(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "frame_00001.png"
+            raw = np.array([[0, 1], [1, 0]], dtype=np.uint8)
+            Image.fromarray(raw.astype(bool)).save(path)
+            with Image.open(path) as image:
+                self.assertEqual(image.format, "PNG")
+                self.assertEqual(image.mode, "1")
+                mask = np.asarray(image)
+            self.assertFalse(np.any((mask != 0) & (mask != 1)))
+            np.testing.assert_array_equal(mask.astype(np.uint8), raw)
+
 
 if __name__ == "__main__":
     unittest.main()
